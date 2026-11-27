@@ -69,20 +69,101 @@ function animCursor() {
 }
 animCursor();
 
-document.querySelectorAll('a,button,.mission-card,.trait-card,.cert-card,.intern-card,.award-card').forEach(el => {
-  el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+const interactiveSelector = 'a,button,.nav-item,.mission-card,.trait-card,.cert-card,.intern-card,.award-card,.social-btn';
+
+/* ---- GAME UI SOUND ENGINE (Web Audio API) ---- */
+let uiAudioCtx = null;
+function getUiAudio() {
+  if (!uiAudioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) uiAudioCtx = new AC();
+  }
+  if (uiAudioCtx && uiAudioCtx.state === 'suspended') {
+    uiAudioCtx.resume().catch(() => {});
+  }
+  return uiAudioCtx;
+}
+
+let lastHoverAt = 0;
+function playGameHoverTick() {
+  const nowMs = performance.now();
+  if (nowMs - lastHoverAt < 55) return;
+  lastHoverAt = nowMs;
+  const ctx = getUiAudio();
+  if (!ctx || ctx.state !== 'running') return;
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(980, t);
+  osc.frequency.exponentialRampToValueAtTime(520, t + 0.032);
+  gain.gain.setValueAtTime(0.045, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 0.04);
+}
+
+function playGameClickSound() {
+  const ctx = getUiAudio();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+  const t = ctx.currentTime;
+
+  const osc1 = ctx.createOscillator();
+  const gain1 = ctx.createGain();
+  osc1.type = 'square';
+  osc1.frequency.setValueAtTime(1350, t);
+  osc1.frequency.exponentialRampToValueAtTime(360, t + 0.045);
+  gain1.gain.setValueAtTime(0.06, t);
+  gain1.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+  osc1.connect(gain1);
+  gain1.connect(ctx.destination);
+  osc1.start(t);
+  osc1.stop(t + 0.055);
+
+  const osc2 = ctx.createOscillator();
+  const gain2 = ctx.createGain();
+  osc2.type = 'sine';
+  osc2.frequency.setValueAtTime(175, t);
+  osc2.frequency.exponentialRampToValueAtTime(58, t + 0.07);
+  gain2.gain.setValueAtTime(0.11, t);
+  gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+  osc2.connect(gain2);
+  gain2.connect(ctx.destination);
+  osc2.start(t);
+  osc2.stop(t + 0.08);
+}
+
+document.querySelectorAll(interactiveSelector).forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.classList.add('hover');
+    playGameHoverTick();
+  });
   el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  el.addEventListener('click', () => playGameClickSound());
+});
+
+document.addEventListener('mousedown', () => {
+  dot.classList.add('fire');
+  ring.classList.add('fire');
+});
+document.addEventListener('mouseup', () => {
+  dot.classList.remove('fire');
+  ring.classList.remove('fire');
 });
 
 /* ---- TYPING ANIMATION ---- */
 const phrases = [
   'AI Voice Systems Engineer 🎙️',
-  'Arbsoftech AI Voice Intern 🤖',
+  'Arbsoftech AI Voice Agent Intern 🤖',
   'Java & Python Developer ☕🐍',
-  'Zabira Academy AI Builder 🚀',
+  'Zabira Academy AI App Developer 🚀',
   '1st Prize FYP Winner 🏆',
-  'FastAPI & Firebase Architect 🔥',
-  'Vibe Coder & Problem Solver ⚡'
+  'LLMs, NLP & Cloud Builder 🔥'
 ];
 const typEl = document.getElementById('typing-text');
 let pi = 0, ci = 0, del = false, speed = 85;
