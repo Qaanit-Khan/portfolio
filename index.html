@@ -10,101 +10,75 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <link rel="stylesheet" href="style.css"/>
+<!-- Three.js r128 (CDN) must load BEFORE cinematic.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
+<!-- Ambient overlays (always visible) -->
 <div class="cursor-dot" id="cur-dot"></div>
 <div class="cursor-ring" id="cur-ring"></div>
 <div id="film-grain"></div>
 <canvas id="ember-canvas"></canvas>
 <div id="vignette"></div>
 <div id="bg-smoke"></div>
-<div id="loading-screen">
-  <div class="ls-cin-bars"></div>
-  <div class="ls-cin-bars-b"></div>
-  <canvas id="intro-canvas"></canvas>
 
-  <!-- Floating HUD controls during cinematic -->
-  <div class="intro-hud-controls" id="intro-hud">
-    <button type="button" class="intro-ctrl-btn" id="intro-sound-btn"><i class="fa-solid fa-volume-high"></i> <span>SOUND ON</span></button>
-    <button type="button" class="intro-ctrl-btn" id="intro-skip-btn"><i class="fa-solid fa-forward"></i> SKIP INTRO</button>
-  </div>
+<!-- ═══════════════════════════════════════════════════
+     STATE A — CINEMATIC INTRO OVERLAY
+     ═══════════════════════════════════════════════════ -->
+<div id="cinematic-overlay">
+  <!-- Letterbox bars -->
+  <div class="cin-bars-top"></div>
+  <div class="cin-bars-bot"></div>
 
-  <!-- Pre-Entry Gate -->
-  <div class="intro-gate" id="intro-gate">
+  <!-- Three.js WebGL canvas -->
+  <canvas id="cinematic-webgl"></canvas>
+
+  <!-- Film grain layer inside overlay -->
+  <div id="cinematic-grain"></div>
+
+  <!-- Muzzle flash overlay -->
+  <div id="cinematic-flash"></div>
+
+  <!-- ── GATE SCREEN (shown before intro starts) ── -->
+  <div id="cinematic-gate">
     <div class="gate-kicker">A WESTERN CINEMATIC EXPERIENCE</div>
-    <h1 class="gate-title">QAANIT <span>KHAN</span></h1>
-    <div class="gate-sub">AI &amp; DATA SCIENCE ENGINEER &middot; SOFTWARE DEVELOPER</div>
+    <h1 class="gate-name">QAANIT <span>KHAN</span></h1>
+    <div class="gate-role">AI &amp; DATA SCIENCE ENGINEER</div>
     <div class="gate-actions">
-      <button type="button" class="ls-enter" id="ls-enter"><i class="fa-solid fa-play"></i> ENTER PORTFOLIO</button>
-      <button type="button" class="gate-secondary-btn" id="gate-sound-btn"><i class="fa-solid fa-volume-high"></i> <span>SOUND ON</span></button>
-      <button type="button" class="gate-secondary-btn" id="gate-skip-btn">SKIP INTRO</button>
+      <button id="cinematic-enter" class="cin-enter-btn">
+        <i class="fa-solid fa-play"></i>&nbsp; ENTER PORTFOLIO
+      </button>
+      <button id="cinematic-sound" class="cin-sound-btn gate-secondary-btn">
+        <i class="fa-solid fa-volume-high"></i> <span>SOUND ON</span>
+      </button>
+      <button id="cinematic-skip" class="cin-skip-btn gate-secondary-btn">
+        SKIP INTRO
+      </button>
     </div>
   </div>
 
-  <!-- Scene 2-4: Vintage Double-Barreled Shotgun (Facing Away, Primer Caps & Hammers) -->
-  <div class="shotgun-cinema" id="shotgun-cinema" aria-hidden="true">
-    <div class="shotgun-stage" id="shotgun-stage">
-      <svg class="shotgun-svg" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="barrelSteel" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#171619"/>
-            <stop offset="35%" stop-color="#4e4b52"/>
-            <stop offset="65%" stop-color="#222024"/>
-            <stop offset="100%" stop-color="#0b0a0c"/>
-          </linearGradient>
-          <linearGradient id="breechMetal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#6b5e51"/>
-            <stop offset="45%" stop-color="#332b24"/>
-            <stop offset="100%" stop-color="#14100d"/>
-          </linearGradient>
-          <linearGradient id="woodStock" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#693418"/>
-            <stop offset="50%" stop-color="#3e1c0b"/>
-            <stop offset="100%" stop-color="#1c0b04"/>
-          </linearGradient>
-          <radialGradient id="brassShell" cx="45%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#fae08c"/>
-            <stop offset="65%" stop-color="#b88b2e"/>
-            <stop offset="100%" stop-color="#5c400b"/>
-          </radialGradient>
-        </defs>
-        <!-- Twin receding barrels facing away into the darkness -->
-        <polygon points="122,18 156,18 150,82 100,82" fill="url(#barrelSteel)" stroke="#5c554e" stroke-width="1.2"/>
-        <polygon points="164,18 198,18 220,82 170,82" fill="url(#barrelSteel)" stroke="#5c554e" stroke-width="1.2"/>
-        <!-- Center rib & brass bead sight -->
-        <polygon points="156,18 164,18 170,82 150,82" fill="#121013" stroke="#453e37" stroke-width="0.9"/>
-        <circle cx="160" cy="19" r="2.8" fill="#e8c96b"/>
-        <!-- Engraved Breech Block -->
-        <rect x="84" y="78" width="152" height="58" rx="12" fill="url(#breechMetal)" stroke="#8b7660" stroke-width="1.8"/>
-        <path d="M96 86 Q110 82 124 86 M196 86 Q210 82 224 86" stroke="#a68d70" stroke-width="0.9" opacity="0.55"/>
-        <!-- Left & Right Shotgun Shells with visible Brass Primer Caps -->
-        <circle cx="122" cy="105" r="20" fill="#7c1911" stroke="#c9a84c" stroke-width="2"/>
-        <circle cx="122" cy="105" r="13" fill="url(#brassShell)"/>
-        <circle class="sg-primer" cx="122" cy="105" r="5.2" fill="#e0bd63" stroke="#452f08" stroke-width="1.1"/>
-        <circle cx="198" cy="105" r="20" fill="#7c1911" stroke="#c9a84c" stroke-width="2"/>
-        <circle cx="198" cy="105" r="13" fill="url(#brassShell)"/>
-        <circle class="sg-primer" cx="198" cy="105" r="5.2" fill="#e0bd63" stroke="#452f08" stroke-width="1.1"/>
-        <!-- Twin External Hammers -->
-        <path class="sg-hammer sg-hammer-l" d="M98 92 C88 68, 96 50, 110 62 L107 95 Z" fill="#4f463e" stroke="#b59d82" stroke-width="1.3"/>
-        <path class="sg-hammer sg-hammer-r" d="M222 92 C232 68, 224 50, 210 62 L213 95 Z" fill="#4f463e" stroke="#b59d82" stroke-width="1.3"/>
-        <!-- Top Tang & Walnut Wooden Stock -->
-        <path d="M142 134 L178 134 L208 198 L112 198 Z" fill="url(#woodStock)" stroke="#7d4524" stroke-width="1.5"/>
-        <path d="M148 148 Q160 172 152 196 M172 148 Q164 172 174 196" stroke="#240f05" stroke-width="1.2" opacity="0.6"/>
-        <rect x="153" y="126" width="14" height="32" rx="4" fill="#3b342d" stroke="#998165" stroke-width="1.1"/>
-      </svg>
-    </div>
+  <!-- ── HUD controls during cinematic playback ── -->
+  <div id="cinematic-hud">
+    <button class="cin-sound-btn intro-ctrl-btn">
+      <i class="fa-solid fa-volume-high"></i> <span>SOUND ON</span>
+    </button>
+    <button class="cin-skip-btn intro-ctrl-btn">
+      <i class="fa-solid fa-forward"></i> SKIP
+    </button>
   </div>
 
-  <!-- Scene 4: Muzzle Flash -->
-  <div class="ls-flash" id="ls-flash"></div>
-
-  <!-- Scene 5: Red Smoke & Personal Branding Reveal -->
-  <div class="ls-red-splash" id="ls-red-splash">
-    <h1 class="rdr-stamp-title">QAANIT KHAN</h1>
-    <div class="rdr-stamp-top">AI &amp; DATA SCIENCE ENGINEER</div>
-    <div class="rdr-stamp-sub">SOFTWARE DEVELOPER | AI ENTHUSIAST</div>
+  <!-- ── SCENE 6 — Branding reveal ── -->
+  <div id="cinematic-branding">
+    <div id="brand-title">QAANIT KHAN</div>
+    <div id="brand-sub">AI &amp; DATA SCIENCE ENGINEER</div>
+    <div id="brand-role">SOFTWARE DEVELOPER | AI ENTHUSIAST</div>
   </div>
 </div>
+
+<!-- ═══════════════════════════════════════════════════
+     STATE B — PORTFOLIO (hidden until intro finishes)
+     ═══════════════════════════════════════════════════ -->
+<div id="portfolio-root" style="visibility:hidden;opacity:0;transition:opacity 0.6s ease 0.1s;">
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
     <div class="nav-logo-wrap">
@@ -145,7 +119,7 @@
         <div class="hero-btns">
           <a href="#projects" class="btn-primary"><i class="fa-solid fa-crosshairs"></i> VIEW MISSIONS</a>
           <a href="#contact" class="btn-outline"><i class="fa-solid fa-scroll"></i> SEND TELEGRAPH</a>
-          <button type="button" class="btn-outline" id="replay-intro-btn" title="Replay RDR2 Shotgun Intro"><i class="fa-solid fa-gun"></i> RDR2 INTRO</button>
+          <button type="button" class="btn-outline" id="cinematic-replay" title="Replay RDR2 Shotgun Intro"><i class="fa-solid fa-gun"></i> RDR2 INTRO</button>
         </div>
       </div>
       <div class="hero-right">
@@ -500,6 +474,9 @@
   </div>
 </footer>
 <button id="back-top" title="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+</div>
+
 <script src="script.js"></script>
+<script src="cinematic.js"></script>
 </body>
 </html>
