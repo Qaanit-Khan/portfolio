@@ -21,12 +21,57 @@ a{text-decoration:none;color:inherit;}ul{list-style:none;}img{max-width:100%;dis
 #film-grain{position:fixed;inset:0;z-index:9997;pointer-events:none;opacity:0.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");animation:grain-shift 0.15s steps(2) infinite;}
 @keyframes grain-shift{0%{transform:translate(0,0);}25%{transform:translate(-2px,2px);}50%{transform:translate(2px,-2px);}75%{transform:translate(-1px,-2px);}100%{transform:translate(2px,1px);}}
 
-.cursor-dot{position:fixed;width:6px;height:6px;background:var(--fire);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:0 0 8px var(--fire),0 0 16px var(--ember-glow);}
-.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform 0.12s ease,width 0.2s ease,height 0.2s ease;opacity:0.7;}
-.cursor-ring::before,.cursor-ring::after{content:'';position:absolute;background:var(--gold);}
-.cursor-ring::before{width:1px;height:8px;left:50%;top:-10px;transform:translateX(-50%);box-shadow:0 32px 0 var(--gold);}
-.cursor-ring::after{width:8px;height:1px;top:50%;left:-10px;transform:translateY(-50%);box-shadow:32px 0 0 var(--gold);}
-.cursor-ring.hover{width:48px;height:48px;border-color:var(--fire);opacity:1;}
+@media (pointer: fine) {
+  body, a, button, input, textarea, select, .mission-card, .trait-card, .cert-card, .intern-card, .award-card {
+    cursor: none !important;
+  }
+}
+@media (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none !important; }
+  body { cursor: auto !important; }
+}
+.cursor-dot{
+  position:fixed;width:6px;height:6px;background:var(--fire);border-radius:50%;
+  pointer-events:none;z-index:99999;transform:translate(-50%,-50%);
+  box-shadow:0 0 8px var(--fire),0 0 18px var(--ember-glow);
+  transition:transform 0.08s ease, background 0.15s ease;
+}
+.cursor-dot.fire{transform:translate(-50%,-50%) scale(1.65);background:#fff;}
+.cursor-ring{
+  position:fixed;width:34px;height:34px;border:1.5px solid rgba(201,168,76,0.85);
+  border-radius:50%;pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%) rotate(0deg);
+  transition:width 0.18s ease,height 0.18s ease,border-color 0.18s ease,transform 0.18s ease,box-shadow 0.18s ease;
+  opacity:0.9;
+}
+.cursor-ring::before,.cursor-ring::after{
+  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  pointer-events:none;transition:background 0.18s ease;
+}
+.cursor-ring::before{
+  width:1.5px;height:calc(100% + 14px);
+  background:linear-gradient(to bottom, var(--gold) 0 7px, transparent 7px calc(100% - 7px), var(--gold) calc(100% - 7px) 100%);
+}
+.cursor-ring::after{
+  height:1.5px;width:calc(100% + 14px);
+  background:linear-gradient(to right, var(--gold) 0 7px, transparent 7px calc(100% - 7px), var(--gold) calc(100% - 7px) 100%);
+}
+.cursor-ring.hover{
+  width:46px;height:46px;border-color:var(--fire);opacity:1;
+  transform:translate(-50%,-50%) rotate(45deg);
+  box-shadow:0 0 16px rgba(255,69,0,0.35);
+}
+.cursor-ring.hover::before{
+  background:linear-gradient(to bottom, var(--fire) 0 8px, transparent 8px calc(100% - 8px), var(--fire) calc(100% - 8px) 100%);
+}
+.cursor-ring.hover::after{
+  background:linear-gradient(to right, var(--fire) 0 8px, transparent 8px calc(100% - 8px), var(--fire) calc(100% - 8px) 100%);
+}
+.cursor-ring.fire{
+  transform:translate(-50%,-50%) scale(0.76);
+  border-color:#fff;
+  box-shadow:0 0 22px rgba(255,69,0,0.75);
+}
 
 #ember-canvas{position:fixed;inset:0;z-index:1;pointer-events:none;}
 #vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(6,4,10,0.75) 100%);}
@@ -530,4 +575,54 @@ footer{padding:36px 0;border-top:1px solid var(--border);position:relative;z-ind
 @media(prefers-reduced-motion:reduce){
   #portfolio-root.portfolio-fire-jiggle{animation:none!important;}
   #cinematic-flash.flash-active{animation:none!important;}
+}
+
+/* ── Gameplay HUD & Animated WANTED FOR HIRE ──────────────── */
+.nav-status{
+  position:relative;overflow:hidden;
+  animation:wanted-hud-pulse 2.2s ease-in-out infinite;
+}
+.nav-status::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(110deg, transparent 25%, rgba(232,201,107,0.22) 50%, transparent 75%);
+  transform:translateX(-120%);
+  animation:hud-sheen 3.4s ease-in-out infinite;
+}
+@keyframes wanted-hud-pulse{
+  0%,100%{box-shadow:0 0 0 rgba(192,57,43,0);border-color:rgba(201,168,76,0.35);}
+  50%{box-shadow:0 0 16px rgba(192,57,43,0.45), inset 0 0 10px rgba(201,168,76,0.12);border-color:var(--gold);}
+}
+@keyframes hud-sheen{
+  0%,55%{transform:translateX(-120%);}
+  100%{transform:translateX(140%);}
+}
+.wp-dead-alive{
+  display:inline-block;
+  animation:wanted-stamp-glow 1.8s ease-in-out infinite;
+}
+@keyframes wanted-stamp-glow{
+  0%,100%{color:var(--ember);text-shadow:0 0 6px rgba(192,57,43,0.35);transform:scale(1);}
+  50%{color:var(--fire);text-shadow:0 0 16px rgba(255,69,0,0.85);transform:scale(1.04);}
+}
+.hero-bg-word{
+  animation:wanted-bg-breathe 5s ease-in-out infinite;
+}
+@keyframes wanted-bg-breathe{
+  0%,100%{opacity:0.035;letter-spacing:0.12em;}
+  50%{opacity:0.065;letter-spacing:0.16em;}
+}
+.missions-grid.single-mission{
+  grid-template-columns:minmax(0, 880px);
+  justify-content:center;
+}
+.mission-subtitle{
+  font-family:var(--font-mono);font-size:0.78rem;color:var(--gold);
+  letter-spacing:0.08em;margin:-4px 0 12px;opacity:0.9;
+}
+.nav-item{
+  transition:color 0.18s ease, transform 0.15s ease, text-shadow 0.18s ease;
+}
+.nav-item:hover{
+  transform:translateY(-1px);
+  text-shadow:0 0 12px rgba(201,168,76,0.55);
 }
