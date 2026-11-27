@@ -491,3 +491,43 @@ footer{padding:36px 0;border-top:1px solid var(--border);position:relative;z-ind
 @media(max-width:480px){
   .hero-name .last{font-size:3rem;}.btn-primary,.btn-outline{padding:13px 24px;font-size:0.65rem;}.ls-lines,.ls-bar-wrap{width:90vw;}
 }
+
+/* ── Video Intro + Fire & Jiggle Entrance ────────────────── */
+#cinematic-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:5;background:#000;
+  transition:opacity 0.12s ease;
+}
+#cinematic-overlay #cinematic-hud{
+  display:flex;top:20px;right:20px;z-index:40;
+}
+#cinematic-flash{
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255,250,220,0.98) 0%, rgba(255,140,25,0.92) 22%, rgba(215,45,15,0.82) 52%, rgba(80,10,5,0.6) 80%, transparent 100%);
+  mix-blend-mode:screen;
+}
+#cinematic-flash.flash-active{
+  opacity:1;
+  animation:fire-burst 0.72s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+@keyframes fire-burst{
+  0%{opacity:1;transform:scale(1);}
+  30%{opacity:0.95;transform:scale(1.06);}
+  100%{opacity:0;transform:scale(1.18);}
+}
+#portfolio-root.portfolio-fire-jiggle{
+  animation:portfolio-jiggle 0.52s cubic-bezier(0.36,0.07,0.19,0.97);
+}
+@keyframes portfolio-jiggle{
+  0%{transform:translate(0,0) scale(1.025);}
+  14%{transform:translate(-9px,7px) scale(1.02) rotate(-0.4deg);}
+  28%{transform:translate(8px,-7px) scale(1.015) rotate(0.35deg);}
+  44%{transform:translate(-6px,-4px) scale(1.01) rotate(-0.2deg);}
+  62%{transform:translate(4px,4px) scale(1.005) rotate(0.1deg);}
+  80%{transform:translate(-2px,1px) scale(1.002);}
+  100%{transform:translate(0,0) scale(1);}
+}
+@media(prefers-reduced-motion:reduce){
+  #portfolio-root.portfolio-fire-jiggle{animation:none!important;}
+  #cinematic-flash.flash-active{animation:none!important;}
+}

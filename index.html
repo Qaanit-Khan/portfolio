@@ -10,8 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <link rel="stylesheet" href="style.css"/>
-<!-- Three.js r128 (CDN) must load BEFORE cinematic.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
 <!-- Ambient overlays (always visible) -->
@@ -26,52 +24,17 @@
      STATE A — CINEMATIC INTRO OVERLAY
      ═══════════════════════════════════════════════════ -->
 <div id="cinematic-overlay">
-  <!-- Letterbox bars -->
-  <div class="cin-bars-top"></div>
-  <div class="cin-bars-bot"></div>
-
-  <!-- Three.js WebGL canvas -->
-  <canvas id="cinematic-webgl"></canvas>
-
-  <!-- Film grain layer inside overlay -->
+  <video id="cinematic-video" src="rdr2-intro.mp4" playsinline preload="auto"></video>
   <div id="cinematic-grain"></div>
-
-  <!-- Muzzle flash overlay -->
   <div id="cinematic-flash"></div>
 
-  <!-- ── GATE SCREEN (shown before intro starts) ── -->
-  <div id="cinematic-gate">
-    <div class="gate-kicker">A WESTERN CINEMATIC EXPERIENCE</div>
-    <h1 class="gate-name">QAANIT <span>KHAN</span></h1>
-    <div class="gate-role">AI &amp; DATA SCIENCE ENGINEER</div>
-    <div class="gate-actions">
-      <button id="cinematic-enter" class="cin-enter-btn">
-        <i class="fa-solid fa-play"></i>&nbsp; ENTER PORTFOLIO
-      </button>
-      <button id="cinematic-sound" class="cin-sound-btn gate-secondary-btn">
-        <i class="fa-solid fa-volume-high"></i> <span>SOUND ON</span>
-      </button>
-      <button id="cinematic-skip" class="cin-skip-btn gate-secondary-btn">
-        SKIP INTRO
-      </button>
-    </div>
-  </div>
-
-  <!-- ── HUD controls during cinematic playback ── -->
   <div id="cinematic-hud">
-    <button class="cin-sound-btn intro-ctrl-btn">
+    <button type="button" class="cin-sound-btn intro-ctrl-btn">
       <i class="fa-solid fa-volume-high"></i> <span>SOUND ON</span>
     </button>
-    <button class="cin-skip-btn intro-ctrl-btn">
+    <button type="button" class="cin-skip-btn intro-ctrl-btn">
       <i class="fa-solid fa-forward"></i> SKIP
     </button>
-  </div>
-
-  <!-- ── SCENE 6 — Branding reveal ── -->
-  <div id="cinematic-branding">
-    <div id="brand-title">QAANIT KHAN</div>
-    <div id="brand-sub">AI &amp; DATA SCIENCE ENGINEER</div>
-    <div id="brand-role">SOFTWARE DEVELOPER | AI ENTHUSIAST</div>
   </div>
 </div>
 
