@@ -305,3 +305,101 @@ window.addEventListener('scroll', () => {
   const bgSmoke = document.getElementById('bg-smoke');
   if (bgSmoke) bgSmoke.style.transform = 'translateY(' + (scrollY * 0.3) + 'px)';
 });
+
+/* ---- PORTFOLIO BACKGROUND MUSIC CONTROLLER (low volume after intro jiggle) ---- */
+(function initPortfolioBGM() {
+  const audio = document.getElementById('bg-music');
+  const btn   = document.getElementById('bgm-toggle');
+  if (!audio) return;
+
+  const TARGET_VOL = 0.16; // low ambient volume
+  let userMuted = false;
+  let fadeTimer = null;
+
+  function updateBtn(playing) {
+    if (!btn) return;
+    const icon  = btn.querySelector('i');
+    const label = btn.querySelector('span');
+    if (userMuted || !playing) {
+      btn.classList.add('is-muted');
+      if (icon) icon.className = 'fa-solid fa-volume-xmark';
+      if (label) label.textContent = 'BGM OFF';
+    } else {
+      btn.classList.remove('is-muted');
+      if (icon) icon.className = 'fa-solid fa-volume-low';
+      if (label) label.textContent = 'BGM ON';
+    }
+  }
+
+  function fadeIn() {
+    if (fadeTimer) clearInterval(fadeTimer);
+    audio.volume = 0;
+    fadeTimer = setInterval(() => {
+      if (audio.paused || userMuted) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+        return;
+      }
+      const next = Math.min(TARGET_VOL, audio.volume + 0.02);
+      audio.volume = next;
+      if (next >= TARGET_VOL) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }, 80);
+  }
+
+  function start() {
+    if (userMuted) {
+      updateBtn(false);
+      return;
+    }
+    audio.volume = 0;
+    audio.play().then(() => {
+      updateBtn(true);
+      fadeIn();
+    }).catch(() => {
+      updateBtn(false);
+    });
+  }
+
+  function stop() {
+    if (fadeTimer) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+    audio.pause();
+    audio.currentTime = 0;
+    updateBtn(false);
+  }
+
+  function toggle() {
+    if (userMuted || audio.paused) {
+      userMuted = false;
+      audio.volume = TARGET_VOL;
+      audio.play().then(() => updateBtn(true)).catch(() => updateBtn(false));
+    } else {
+      userMuted = true;
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+      audio.pause();
+      updateBtn(false);
+    }
+  }
+
+  if (btn) {
+    btn.addEventListener('click', toggle);
+    btn.addEventListener('mouseenter', () => {
+      if (typeof ring !== 'undefined') ring.classList.add('hover');
+      if (typeof playGameHoverTick === 'function') playGameHoverTick();
+    });
+    btn.addEventListener('mouseleave', () => {
+      if (typeof ring !== 'undefined') ring.classList.remove('hover');
+    });
+  }
+
+  updateBtn(false);
+  window.PortfolioBGM = { start, stop, toggle };
+})();

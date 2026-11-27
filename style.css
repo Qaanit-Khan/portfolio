@@ -626,3 +626,28 @@ footer{padding:36px 0;border-top:1px solid var(--border);position:relative;z-ind
   transform:translateY(-1px);
   text-shadow:0 0 12px rgba(201,168,76,0.55);
 }
+
+/* ── Navbar Right Controls & Background Music Toggle ──────── */
+.nav-right-controls{
+  display:flex;align-items:center;gap:12px;
+}
+.bgm-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.12em;
+  color:var(--gold);background:rgba(201,168,76,0.08);
+  border:1px solid rgba(201,168,76,0.35);padding:6px 11px;
+  transition:all 0.2s ease;text-transform:uppercase;
+}
+.bgm-btn:hover{
+  background:rgba(201,168,76,0.18);border-color:var(--gold);
+  box-shadow:0 0 12px rgba(201,168,76,0.28);
+}
+.bgm-btn.is-muted{
+  color:var(--text-dim);background:rgba(14,10,8,0.6);
+  border-color:rgba(201,168,76,0.18);
+}
+@media(max-width:768px){
+  .nav-right-controls{gap:8px;}
+  .bgm-btn span{display:none;}
+  .bgm-btn{padding:6px 9px;}
+}

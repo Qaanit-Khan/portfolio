@@ -74,6 +74,7 @@
         overlay.classList.add('hidden');
         document.body.style.overflow = '';
         if (flashEl) flashEl.classList.remove('flash-active');
+        if (window.PortfolioBGM) window.PortfolioBGM.start();
       }, 680);
     } else {
       video.pause();
@@ -167,6 +168,7 @@
 
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
+      if (window.PortfolioBGM) window.PortfolioBGM.stop();
       window.scrollTo({ top: 0, behavior: 'instant' });
       started = false;
       finished = false;
