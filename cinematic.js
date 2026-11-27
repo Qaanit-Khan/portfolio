@@ -1,8 +1,8 @@
 /**
  * QAANIT KHAN — RDR2 Shotgun Video Intro Controller
- * Plays rdr2-intro.mp4 on every page load with no overlay buttons,
- * cuts at 3.78s right before the Rockstar logo, triggers a fire flash + jiggle,
- * and reveals the portfolio.
+ * Shows a clean 1-click ENTER screen on every load so audio is 100% unlocked,
+ * plays rdr2-intro.mp4 with full sound, cuts at 3.78s right before the Rockstar logo,
+ * triggers a fire flash + jiggle, and reveals the portfolio.
  */
 (function () {
   'use strict';
@@ -11,21 +11,18 @@
 
   const overlay   = document.getElementById('cinematic-overlay');
   const video     = document.getElementById('cinematic-video');
+  const gate      = document.getElementById('cinematic-gate');
+  const enterBtn  = document.getElementById('cinematic-enter');
   const flashEl   = document.getElementById('cinematic-flash');
   const portfolio = document.getElementById('portfolio-root');
   const replayBtn = document.getElementById('cinematic-replay');
 
-  if (!overlay || !video || !portfolio) return;
+  if (!overlay || !video || !portfolio || !gate || !enterBtn) return;
 
+  let started = false;
   let finished = false;
   let rafId = null;
   let fadeTimer = null;
-
-  function unlockAudio() {
-    if (!video.muted) return;
-    video.muted = false;
-    video.volume = 1.0;
-  }
 
   function fadeOutVideoAudioAndStop() {
     if (fadeTimer) clearInterval(fadeTimer);
@@ -99,11 +96,16 @@
     rafId = requestAnimationFrame(monitorPlayback);
   }
 
-  async function startVideo() {
+  function showGate() {
+    started = false;
     finished = false;
     if (fadeTimer) {
       clearInterval(fadeTimer);
       fadeTimer = null;
+    }
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
     }
 
     document.body.style.overflow = 'hidden';
@@ -112,53 +114,72 @@
     portfolio.classList.remove('portfolio-fire-jiggle');
 
     overlay.classList.remove('hidden', 'hiding');
+    gate.classList.remove('gate-hidden');
     if (flashEl) flashEl.classList.remove('flash-active');
 
+    video.pause();
+    video.currentTime = 0;
+    video.style.visibility = 'hidden';
+    video.style.opacity = '0';
+  }
+
+  async function playVideoWithSound() {
+    if (started) return;
+    started = true;
+    finished = false;
+
+    gate.classList.add('gate-hidden');
     video.style.visibility = 'visible';
     video.style.opacity = '1';
+    video.muted = false;
     video.volume = 1.0;
     video.currentTime = 0;
-    video.muted = false;
 
     try {
       await video.play();
     } catch (_) {
-      // Browser autoplay policy blocked unmuted autoplay before user interaction.
-      // Play muted so video never stalls, and unmute on the first click/tap/key.
-      video.muted = true;
-      try {
-        await video.play();
-      } catch (err) {
-        revealPortfolio(false);
-        return;
-      }
+      revealPortfolio(false);
+      return;
     }
 
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(monitorPlayback);
   }
 
+  enterBtn.addEventListener('click', playVideoWithSound);
+
+  window.addEventListener('keydown', (e) => {
+    if (!started && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      playVideoWithSound();
+    }
+  });
+
   video.addEventListener('timeupdate', () => {
-    if (!finished && video.currentTime >= CUT_TIME_SEC) {
+    if (started && !finished && video.currentTime >= CUT_TIME_SEC) {
       revealPortfolio(true);
     }
   });
 
   video.addEventListener('ended', () => {
-    if (!finished) revealPortfolio(true);
-  });
-
-  // Unmute immediately on any user interaction if browser forced muted autoplay
-  ['pointerdown', 'keydown'].forEach((evt) => {
-    window.addEventListener(evt, unlockAudio, { once: true, passive: true });
+    if (started && !finished) revealPortfolio(true);
   });
 
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'instant' });
-      startVideo();
+      started = false;
+      finished = false;
+      document.body.style.overflow = 'hidden';
+      portfolio.style.visibility = 'hidden';
+      portfolio.style.opacity = '0';
+      portfolio.classList.remove('portfolio-fire-jiggle');
+      overlay.classList.remove('hidden', 'hiding');
+      if (flashEl) flashEl.classList.remove('flash-active');
+      playVideoWithSound();
     });
   }
 
-  startVideo();
+  // Always show the 1-click ENTER screen when the website loads
+  showGate();
 })();
