@@ -1,7 +1,8 @@
 /**
  * QAANIT KHAN — RDR2 Shotgun Video Intro Controller
- * Plays rdr2-intro.mp4 on every page load, cuts at 3.8s right before
- * the Rockstar logo, triggers a fire flash + jiggle, and reveals the portfolio.
+ * Plays rdr2-intro.mp4 on every page load with no overlay buttons,
+ * cuts at 3.78s right before the Rockstar logo, triggers a fire flash + jiggle,
+ * and reveals the portfolio.
  */
 (function () {
   'use strict';
@@ -12,8 +13,6 @@
   const video     = document.getElementById('cinematic-video');
   const flashEl   = document.getElementById('cinematic-flash');
   const portfolio = document.getElementById('portfolio-root');
-  const soundBtns = document.querySelectorAll('.cin-sound-btn');
-  const skipBtns  = document.querySelectorAll('.cin-skip-btn');
   const replayBtn = document.getElementById('cinematic-replay');
 
   if (!overlay || !video || !portfolio) return;
@@ -22,25 +21,10 @@
   let rafId = null;
   let fadeTimer = null;
 
-  function setSoundUI(isMuted, needsInteraction) {
-    soundBtns.forEach((btn) => {
-      const icon = btn.querySelector('i');
-      const label = btn.querySelector('span');
-      if (isMuted) {
-        if (icon) icon.className = 'fa-solid fa-volume-xmark';
-        if (label) label.textContent = needsInteraction ? 'TAP FOR SOUND' : 'SOUND OFF';
-      } else {
-        if (icon) icon.className = 'fa-solid fa-volume-high';
-        if (label) label.textContent = 'SOUND ON';
-      }
-    });
-  }
-
   function unlockAudio() {
     if (!video.muted) return;
     video.muted = false;
     video.volume = 1.0;
-    setSoundUI(false, false);
   }
 
   function fadeOutVideoAudioAndStop() {
@@ -49,7 +33,6 @@
       video.pause();
       return;
     }
-    // Let the gunshot boom/echo tail ring out for ~650ms while fading volume down
     let vol = video.volume;
     fadeTimer = setInterval(() => {
       vol = Math.max(0, vol - 0.12);
@@ -71,21 +54,18 @@
       rafId = null;
     }
 
-    // Immediately hide video so Rockstar logo frame is never visible
     video.style.opacity = '0';
     video.style.visibility = 'hidden';
 
     if (withFireAndJiggle) {
       fadeOutVideoAudioAndStop();
 
-      // Fire / muzzle flash burst
       if (flashEl) {
         flashEl.classList.remove('flash-active');
-        void flashEl.offsetWidth; // force reflow for replay
+        void flashEl.offsetWidth;
         flashEl.classList.add('flash-active');
       }
 
-      // Reveal portfolio with a punchy little jiggle
       portfolio.style.visibility = 'visible';
       portfolio.style.opacity = '1';
       portfolio.classList.remove('portfolio-fire-jiggle');
@@ -99,7 +79,6 @@
         if (flashEl) flashEl.classList.remove('flash-active');
       }, 680);
     } else {
-      // Instant skip
       video.pause();
       portfolio.style.visibility = 'visible';
       portfolio.style.opacity = '1';
@@ -120,7 +99,7 @@
     rafId = requestAnimationFrame(monitorPlayback);
   }
 
-  async function startVideo(preferUnmuted) {
+  async function startVideo() {
     finished = false;
     if (fadeTimer) {
       clearInterval(fadeTimer);
@@ -139,19 +118,17 @@
     video.style.opacity = '1';
     video.volume = 1.0;
     video.currentTime = 0;
-    video.muted = !preferUnmuted;
+    video.muted = false;
 
     try {
       await video.play();
-      setSoundUI(video.muted, false);
     } catch (_) {
-      // Browser blocked unmuted autoplay: start muted immediately so video always plays on load
+      // Browser autoplay policy blocked unmuted autoplay before user interaction.
+      // Play muted so video never stalls, and unmute on the first click/tap/key.
       video.muted = true;
-      setSoundUI(true, true);
       try {
         await video.play();
       } catch (err) {
-        // If even muted playback fails, reveal portfolio gracefully
         revealPortfolio(false);
         return;
       }
@@ -161,7 +138,6 @@
     rafId = requestAnimationFrame(monitorPlayback);
   }
 
-  // Fallback timeupdate check in case rAF is throttled
   video.addEventListener('timeupdate', () => {
     if (!finished && video.currentTime >= CUT_TIME_SEC) {
       revealPortfolio(true);
@@ -172,38 +148,17 @@
     if (!finished) revealPortfolio(true);
   });
 
-  // Clicking anywhere on overlay unmutes if browser forced muted autoplay
-  overlay.addEventListener('click', (e) => {
-    if (e.target.closest('.cin-skip-btn') || e.target.closest('.cin-sound-btn')) return;
-    if (video.muted) unlockAudio();
+  // Unmute immediately on any user interaction if browser forced muted autoplay
+  ['pointerdown', 'keydown'].forEach((evt) => {
+    window.addEventListener(evt, unlockAudio, { once: true, passive: true });
   });
 
-  // Sound toggle button
-  soundBtns.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      video.muted = !video.muted;
-      if (!video.muted) video.volume = 1.0;
-      setSoundUI(video.muted, false);
-    });
-  });
-
-  // Skip intro button
-  skipBtns.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      revealPortfolio(false);
-    });
-  });
-
-  // Replay button inside portfolio hero
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'instant' });
-      startVideo(true); // user clicked, so unmuted works directly
+      startVideo();
     });
   }
 
-  // Always start the video every time the website loads
-  startVideo(true);
+  startVideo();
 })();
