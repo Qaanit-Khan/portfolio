@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>QAANIT KHAN — Engineer &amp; AI Voice Developer</title>
-<meta name="description" content="Qaanit Khan — Final-year B.Tech in Artificial Intelligence &amp; Data Science. Autonomous LLM voice agents, full-stack Java/Python applications, and freelance educational platforms."/>
+<meta name="description" content="Qaanit Khan — Final-year B.Tech in Artificial Intelligence &amp; Data Science. AI Voice Agent Intern at Arbsoftech, Freelance AI App Developer at Zabira Academy, 1st Prize FYP Winner."/>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔫</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
@@ -21,20 +21,73 @@
 <div id="loading-screen">
   <div class="ls-cin-bars"></div>
   <div class="ls-cin-bars-b"></div>
-  <div class="ls-flash"></div>
-  <div class="ls-smoke-ring"></div>
+  <div class="ls-flash" id="ls-flash"></div>
+  <div class="ls-smoke-ring" id="ls-smoke-ring"></div>
+  <div class="ls-red-splash" id="ls-red-splash">
+    <div class="rdr-stamp-top">RED DEAD PORTFOLIO // VOL. II</div>
+    <div class="rdr-stamp-title">QAANIT KHAN</div>
+    <div class="rdr-stamp-sub">AI VOICE ARCHITECT &middot; OUTLAW CODER</div>
+  </div>
   <div class="ls-inner">
+    <!-- Double-Barreled Shotgun viewed from behind (facing away, primer caps & hammers visible) -->
+    <div class="shotgun-stage" id="shotgun-stage" aria-hidden="true">
+      <svg class="shotgun-svg" viewBox="0 0 240 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="barrelSteel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3c3a3e"/>
+            <stop offset="45%" stop-color="#19181b"/>
+            <stop offset="100%" stop-color="#0b0a0c"/>
+          </linearGradient>
+          <linearGradient id="breechMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5a5046"/>
+            <stop offset="50%" stop-color="#2b241f"/>
+            <stop offset="100%" stop-color="#14100d"/>
+          </linearGradient>
+          <linearGradient id="woodStock" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5a2e16"/>
+            <stop offset="55%" stop-color="#3a1b0b"/>
+            <stop offset="100%" stop-color="#1e0d05"/>
+          </linearGradient>
+          <radialGradient id="brassShell" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#f2d272"/>
+            <stop offset="70%" stop-color="#b5892e"/>
+            <stop offset="100%" stop-color="#6e4f12"/>
+          </radialGradient>
+        </defs>
+        <!-- Twin receding barrels facing away into the distance -->
+        <polygon points="88,16 116,16 113,56 76,56" fill="url(#barrelSteel)" stroke="#4d4842" stroke-width="1"/>
+        <polygon points="124,16 152,16 164,56 127,56" fill="url(#barrelSteel)" stroke="#4d4842" stroke-width="1"/>
+        <!-- Center rib & front bead sight -->
+        <polygon points="116,16 124,16 127,56 113,56" fill="#121114" stroke="#3c3732" stroke-width="0.8"/>
+        <circle cx="120" cy="17" r="2" fill="#e8c96B"/>
+        <!-- Breech block & twin shell chambers -->
+        <rect x="66" y="54" width="108" height="40" rx="8" fill="url(#breechMetal)" stroke="#7a6855" stroke-width="1.4"/>
+        <!-- Left & Right Shotgun Shells with visible Brass Primer Caps -->
+        <circle cx="94" cy="72" r="14" fill="#8b2016" stroke="#c9a84c" stroke-width="1.5"/>
+        <circle cx="94" cy="72" r="9" fill="url(#brassShell)"/>
+        <circle class="sg-primer" cx="94" cy="72" r="3.8" fill="#d9b65b" stroke="#4a330a" stroke-width="0.9"/>
+        <circle cx="146" cy="72" r="14" fill="#8b2016" stroke="#c9a84c" stroke-width="1.5"/>
+        <circle cx="146" cy="72" r="9" fill="url(#brassShell)"/>
+        <circle class="sg-primer" cx="146" cy="72" r="3.8" fill="#d9b65b" stroke="#4a330a" stroke-width="0.9"/>
+        <!-- Twin External Hammers -->
+        <path class="sg-hammer sg-hammer-l" d="M77 62 C70 46, 76 34, 86 42 L84 64 Z" fill="#463e37" stroke="#9e876d" stroke-width="1.1"/>
+        <path class="sg-hammer sg-hammer-r" d="M163 62 C170 46, 164 34, 154 42 L156 64 Z" fill="#463e37" stroke="#9e876d" stroke-width="1.1"/>
+        <!-- Top Tang & Wooden Stock -->
+        <path d="M108 92 L132 92 L152 138 L88 138 Z" fill="url(#woodStock)" stroke="#754122" stroke-width="1.2"/>
+        <rect x="115" y="88" width="10" height="22" rx="3" fill="#3a332d" stroke="#8b7355" stroke-width="0.9"/>
+      </svg>
+    </div>
     <div class="ls-monogram">A.I. &amp; Data Science Engineer</div>
     <div class="ls-divider"></div>
     <div class="ls-title-wrap">
       <h1 class="ls-title">QAANIT<br><span class="gold-fill">KHAN</span></h1>
-      <div class="ls-subtitle">Autonomous Voice Systems &middot; Full-Stack &middot; Vibe Coder</div>
+      <div class="ls-subtitle">AI Voice Systems &middot; Full-Stack &middot; Vibe Coder</div>
     </div>
     <div class="ls-divider"></div>
     <div class="ls-lines" id="ls-lines"></div>
     <div class="ls-bar-wrap"><div class="ls-bar" id="ls-bar"></div></div>
     <div class="ls-pct" id="ls-pct">0%</div>
-    <button class="ls-enter" id="ls-enter">[ ENTER THE WORLD ]</button>
+    <button class="ls-enter" id="ls-enter">[ CLICK TO FIRE &amp; ENTER ]</button>
   </div>
 </div>
 <nav class="navbar" id="navbar">
@@ -68,15 +121,16 @@
         <h2 class="hero-name"><span class="first">QAANIT</span><span class="last">KHAN</span></h2>
         <div class="hero-rank">AI &amp; Data Science Engineer</div>
         <div class="hero-typewriter"><span id="typing-text"></span><span class="typewriter-cursor"></span></div>
-        <p class="hero-desc">Final-year <strong>Artificial Intelligence &amp; Data Science</strong> engineer (CGPA 7.20/10) with a strong foundation in <strong>Java</strong>, <strong>Python</strong>, OOP, DSA, and DBMS. Proven track record in <strong>AI-assisted app development</strong>, engineering autonomous LLM phone voice agents for <strong>100+ daily calls</strong>, and deploying live production platforms.</p>
+        <p class="hero-desc">Final-year <strong>Artificial Intelligence &amp; Data Science</strong> student (CGPA 7.20/10) with strong foundations in <strong>Java</strong>, <strong>Python</strong>, DSA, OOP, and DBMS. Experienced in <strong>Machine Learning, NLP</strong>, LLM voice agents handling <strong>100+ daily calls</strong>, and cloud-deployed apps using Agile practices.</p>
         <div class="hero-bounty">
-          <div class="h-stat"><div class="h-stat-num"><span class="counter" data-target="4">0</span>+</div><div class="h-stat-label">Featured Missions</div></div>
-          <div class="h-stat"><div class="h-stat-num"><span class="counter" data-target="100">0</span>+</div><div class="h-stat-label">Daily Voice Calls</div></div>
+          <div class="h-stat"><div class="h-stat-num"><span class="counter" data-target="500">0</span>+</div><div class="h-stat-label">Active App Sessions</div></div>
+          <div class="h-stat"><div class="h-stat-num"><span class="counter" data-target="100">0</span>+</div><div class="h-stat-label">Daily Call Scenarios</div></div>
           <div class="h-stat"><div class="h-stat-num">7.20</div><div class="h-stat-label">Honor Rating (CGPA)</div></div>
         </div>
         <div class="hero-btns">
           <a href="#projects" class="btn-primary"><i class="fa-solid fa-crosshairs"></i> VIEW MISSIONS</a>
           <a href="#contact" class="btn-outline"><i class="fa-solid fa-scroll"></i> SEND TELEGRAPH</a>
+          <button type="button" class="btn-outline" id="replay-intro-btn" title="Replay RDR2 Shotgun Intro"><i class="fa-solid fa-gun"></i> RDR2 INTRO</button>
         </div>
       </div>
       <div class="hero-right">
@@ -108,21 +162,21 @@
     </div>
     <div class="about-grid">
       <div class="dossier reveal-l">
-        <p class="dossier-journal">I'm <strong>Qaanit Khan</strong>, a final-year B.Tech student in <strong>Artificial Intelligence &amp; Data Science</strong> at P. R. Pote Patil College of Engineering &amp; Management, Amravati (CGPA 7.20/10). I specialize in bridging core computer science with cutting-edge autonomous AI systems.</p>
-        <p class="dossier-journal">From architecting an <strong>autonomous LLM phone voice agent handling 100+ daily calls</strong> to shipping a live freelance educational platform (Zabira Academy), I build scalable, production-grade applications with <strong>Java, Python, FastAPI, and Firebase</strong>.</p>
-        <p class="dossier-journal">Awarded <strong>1st Prize Winner</strong> at the Final Year Project Competition for my voice agent, <strong>MDM Best Award Winner</strong> for AutoSeatX, and <strong>Zentrix Hackathon Top 5 Finalist</strong>, I combine rigorous CS problem-solving with rapid AI-assisted execution.</p>
+        <p class="dossier-journal">I'm <strong>Qaanit Khan</strong>, a final-year B.Tech student in <strong>Artificial Intelligence &amp; Data Science</strong> at P. R. Pote Patil College of Engineering &amp; Management, Amravati (CGPA 7.20/10) with strong foundations in <strong>Java, Python, DSA, OOP, and DBMS</strong>.</p>
+        <p class="dossier-journal">Experienced in <strong>Machine Learning, NLP</strong>, and building LLM voice agents at <strong>Arbsoftech</strong> (100+ daily call scenarios), real-time healthcare platforms, and cloud-deployed mobile learning apps at <strong>Zabira Academy</strong> (500+ active sessions) using Agile practices.</p>
+        <p class="dossier-journal">Proven achiever awarded <strong>1st Prize in Final Year Project Competition</strong> (Autonomous AI Calling Agent), <strong>MDM Best Award 2026</strong> (AutoSeatX), and <strong>Zentrix Hackathon Top 5 Finalist</strong>.</p>
         <div class="dossier-attrs">
-          <div class="attr-row"><div class="attr-icon">&#x1F393;</div><div class="attr-key">DEGREE</div><div class="attr-val">B.Tech AI &amp; DS (Expected May 2027)</div></div>
+          <div class="attr-row"><div class="attr-icon">&#x1F393;</div><div class="attr-key">DEGREE</div><div class="attr-val">B.Tech AI &amp; DS (Aug 2023 – May 2027)</div></div>
           <div class="attr-row"><div class="attr-icon">&#x1F3DB;&#xFE0F;</div><div class="attr-key">COLLEGE</div><div class="attr-val">PRPCEM, Amravati &middot; CGPA: 7.20 / 10</div></div>
-          <div class="attr-row"><div class="attr-icon">&#x1F4BB;</div><div class="attr-key">FOCUS</div><div class="attr-val">AI Voice Agents, Java, Python, FastAPI, Firebase</div></div>
+          <div class="attr-row"><div class="attr-icon">&#x1F4BB;</div><div class="attr-key">FOCUS</div><div class="attr-val">LLMs, NLP, Voice Agents, Java, Python, Cloud</div></div>
           <div class="attr-row"><div class="attr-icon">&#x1F4CD;</div><div class="attr-key">LOCATION</div><div class="attr-val">Amravati, Maharashtra, India</div></div>
         </div>
       </div>
       <div class="traits-grid reveal-r">
-        <div class="trait-card"><div class="trait-icon">&#x1F399;&#xFE0F;</div><div class="trait-name">AI VOICE ARCHITECT</div><div class="trait-desc">Engineered autonomous LLM phone agents with ElevenLabs &amp; Edge-TTS handling 100+ daily calls</div></div>
-        <div class="trait-card"><div class="trait-icon">&#x2615;</div><div class="trait-name">JAVA &amp; PYTHON DEV</div><div class="trait-desc">Solid CS foundation in Data Structures, OOP, DBMS, JDBC, Servlets, and FastAPI</div></div>
-        <div class="trait-card"><div class="trait-icon">&#x1F680;</div><div class="trait-name">FREELANCE SHIPPER</div><div class="trait-desc">Deployed live AI learning platform (Zabira Academy) with cloud sync &amp; voice tutoring</div></div>
-        <div class="trait-card"><div class="trait-icon">&#x1F3C6;</div><div class="trait-name">PROVEN ACHIEVER</div><div class="trait-desc">1st Place FYP Competition Winner, MDM Best Award, and Zentrix Top 5 Finalist</div></div>
+        <div class="trait-card"><div class="trait-icon">&#x1F399;&#xFE0F;</div><div class="trait-name">AI VOICE ENGINEER</div><div class="trait-desc">Built LLM &amp; NLP voice agent workflows at Arbsoftech handling 100+ daily call scenarios</div></div>
+        <div class="trait-card"><div class="trait-icon">&#x2615;</div><div class="trait-name">CORE CS &amp; JAVA/PYTHON</div><div class="trait-desc">Strong foundations in DSA, OOP, DBMS, Data Analysis, and Agile/Scrum engineering</div></div>
+        <div class="trait-card"><div class="trait-icon">&#x1F680;</div><div class="trait-name">CLOUD &amp; AI BUILDER</div><div class="trait-desc">Deployed Zabira Academy serving 500+ sessions with Firebase sync &amp; ElevenLabs tutoring</div></div>
+        <div class="trait-card"><div class="trait-icon">&#x1F3C6;</div><div class="trait-name">PROVEN ACHIEVER</div><div class="trait-desc">1st Prize FYP Winner, MDM Best Award 2026, and Zentrix Hackathon Top 5 Finalist</div></div>
       </div>
     </div>
   </div>
@@ -140,48 +194,43 @@
         <div class="skill-bars">
           <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Python</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
           <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Java</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Data Structures &amp; Algorithms</span><span class="skill-pct">82%</span></div><div class="skill-track"><div class="skill-fill" data-width="82"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">OOP &amp; DBMS</span><span class="skill-pct">86%</span></div><div class="skill-track"><div class="skill-fill" data-width="86"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">OS &amp; Computer Networks</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Data Structures &amp; Algorithms (DSA)</span><span class="skill-pct">84%</span></div><div class="skill-track"><div class="skill-fill" data-width="84"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">OOP, DBMS &amp; Data Analysis</span><span class="skill-pct">86%</span></div><div class="skill-track"><div class="skill-fill" data-width="86"></div></div></div>
         </div>
       </div>
       <div class="skill-group reveal-r">
-        <div class="skill-group-head"><div class="skill-group-icon">&#x1F399;&#xFE0F;</div><div class="skill-group-name">AI &amp; VOICE SYSTEMS</div></div>
+        <div class="skill-group-head"><div class="skill-group-icon">&#x1F9E0;</div><div class="skill-group-name">AI &amp; MACHINE LEARNING</div></div>
         <div class="skill-bars">
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Autonomous Voice Agents</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-fill" data-width="92"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">LLM API Integration</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Prompt Engineering</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">ElevenLabs &amp; Edge-TTS</span><span class="skill-pct">86%</span></div><div class="skill-track"><div class="skill-fill" data-width="86"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">AI-Powered App Building</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">LLMs &amp; Voice Agents</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-fill" data-width="92"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">NLP &amp; Prompt Engineering</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Machine Learning &amp; Deep Learning</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Model Deployment &amp; ElevenLabs</span><span class="skill-pct">86%</span></div><div class="skill-track"><div class="skill-fill" data-width="86"></div></div></div>
         </div>
       </div>
       <div class="skill-group reveal-l">
-        <div class="skill-group-head"><div class="skill-group-icon">&#x1F5C4;&#xFE0F;</div><div class="skill-group-name">BACKEND, CLOUD &amp; DB</div></div>
+        <div class="skill-group-head"><div class="skill-group-icon">&#x2601;&#xFE0F;</div><div class="skill-group-name">CLOUD &amp; DATABASES</div></div>
         <div class="skill-bars">
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">FastAPI &amp; REST APIs</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Firebase (Firestore &amp; Realtime DB)</span><span class="skill-pct">86%</span></div><div class="skill-track"><div class="skill-fill" data-width="86"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Firebase (Firestore &amp; Realtime DB)</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
           <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">MySQL &amp; PostgreSQL</span><span class="skill-pct">84%</span></div><div class="skill-track"><div class="skill-fill" data-width="84"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">JDBC, Servlets &amp; JSP</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-width="80"></div></div></div>
-          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Node.js &amp; Express.js</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-fill" data-width="75"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">Cloudflare &amp; Cloud Computing</span><span class="skill-pct">82%</span></div><div class="skill-track"><div class="skill-fill" data-width="82"></div></div></div>
+          <div class="skill-bar-item"><div class="skill-bar-top"><span class="skill-name">REST APIs, Swagger &amp; Postman</span><span class="skill-pct">86%</span></div><div class="skill-track"><div class="skill-fill" data-width="86"></div></div></div>
         </div>
       </div>
       <div class="skill-group reveal-r">
-        <div class="skill-group-head"><div class="skill-group-icon">&#x1F6E0;&#xFE0F;</div><div class="skill-group-name">AI TOOLS &amp; PLATFORMS</div></div>
+        <div class="skill-group-head"><div class="skill-group-icon">&#x1F6E0;&#xFE0F;</div><div class="skill-group-name">TOOLS &amp; METHODOLOGIES</div></div>
         <div class="tool-tags">
+          <span class="tool-tag">Git</span>
+          <span class="tool-tag">GitHub</span>
+          <span class="tool-tag">CI/CD</span>
+          <span class="tool-tag">Agile / Scrum</span>
           <span class="tool-tag">Antigravity</span>
           <span class="tool-tag">Claude</span>
-          <span class="tool-tag">Cursor</span>
           <span class="tool-tag">ElevenLabs</span>
-          <span class="tool-tag">Edge-TTS</span>
-          <span class="tool-tag">FastAPI</span>
           <span class="tool-tag">Swagger</span>
           <span class="tool-tag">Postman</span>
           <span class="tool-tag">Firebase</span>
           <span class="tool-tag">Cloudflare</span>
-          <span class="tool-tag">Git</span>
-          <span class="tool-tag">GitHub</span>
           <span class="tool-tag">VS Code</span>
-          <span class="tool-tag">IntelliJ IDEA</span>
           <span class="tool-tag">Android Studio</span>
           <span class="tool-tag">Linux</span>
         </div>
@@ -199,56 +248,57 @@
     <div class="missions-grid">
       <div class="mission-card reveal">
         <div class="mission-num">01</div>
-        <div class="mission-card-top"><div class="mission-icon gold">&#x1F399;&#xFE0F;</div><div class="mission-status gold-status">1ST PRIZE WINNER</div></div>
+        <div class="mission-card-top"><div class="mission-icon red">&#x1F3E5;</div><div class="mission-status">FEB – MAR 2026</div></div>
         <div class="mission-body">
-          <div class="mission-title">Autonomous AI Calling Agent (Final Year Project)</div>
-          <div class="mission-badges"><span class="m-badge">Python</span><span class="m-badge">LLM APIs</span><span class="m-badge">Edge-TTS</span><span class="m-badge">ElevenLabs</span><span class="m-badge">Voice Agent</span></div>
+          <div class="mission-title">Smart Hospital Management Platform</div>
+          <div class="mission-badges"><span class="m-badge">Real-Time Web</span><span class="m-badge">NLP Voice Call</span><span class="m-badge">Firebase</span><span class="m-badge">Live Tracking</span></div>
           <div class="mission-objs">
-            <div class="mission-obj">Designed dynamic conversation branching and prompt logic to verify recipient identity and route calls.</div>
-            <div class="mission-obj">Refined prompt engineering through rigorous testing, reaching 80%+ conversational accuracy across scenarios.</div>
-            <div class="mission-obj">Integrated Edge-TTS &amp; ElevenLabs for low-latency speech synthesis with intent classification and fallback handling.</div>
+            <div class="mission-obj">Developed a real-time web system to manage OPD queues, emergency priority, and bed tracking (100+ visits).</div>
+            <div class="mission-obj">Built separate live queues for General Physician &amp; Orthopedic doctors, cutting patient wait times by 30%.</div>
+            <div class="mission-obj">Built role-based dashboards for doctors and public status views with sub-second data sync.</div>
+            <div class="mission-obj">Integrated an AI voice call system with NLP for emergency priority detection and automated live ambulance tracking.</div>
           </div>
           <a href="https://github.com/Qaanit-Khan" target="_blank" class="mission-link"><i class="fa-brands fa-github"></i> VIEW REPO</a>
         </div>
       </div>
       <div class="mission-card reveal">
         <div class="mission-num">02</div>
-        <div class="mission-card-top"><div class="mission-icon red">&#x1F3E5;</div><div class="mission-status">COMPLETED</div></div>
+        <div class="mission-card-top"><div class="mission-icon gold">&#x1F399;&#xFE0F;</div><div class="mission-status gold-status">1ST PRIZE WINNER</div></div>
         <div class="mission-body">
-          <div class="mission-title">Smart Hospital Operations &amp; Triage Platform</div>
-          <div class="mission-badges"><span class="m-badge">Python</span><span class="m-badge">Firebase</span><span class="m-badge">Google Maps API</span><span class="m-badge">Speech Recognition</span></div>
+          <div class="mission-title">Autonomous AI Calling Agent (FYP)</div>
+          <div class="mission-badges"><span class="m-badge">LLMs</span><span class="m-badge">NLP</span><span class="m-badge">Voice Agents</span><span class="m-badge">Prompt Eng.</span></div>
           <div class="mission-objs">
-            <div class="mission-obj">Built a Python backend with Firebase &amp; Google Maps APIs automating intake with 96.4% speech recognition.</div>
-            <div class="mission-obj">Developed a real-time dashboard consolidating live ambulance GPS tracking and hospital bed occupancy.</div>
-            <div class="mission-obj">Implemented automated patient triage workflows achieving a 92.8% emergency classification rate.</div>
+            <div class="mission-obj">Awarded 1st Prize in Final Year Project Competition (2026) for autonomous LLM calling workflows.</div>
+            <div class="mission-obj">Built conversation flows &amp; prompt logic for recipient verification, boosting routing accuracy by 20%.</div>
+            <div class="mission-obj">Optimized iterative conversation branching, cutting response latency by 15% across 100+ daily call scenarios.</div>
           </div>
           <a href="https://github.com/Qaanit-Khan" target="_blank" class="mission-link"><i class="fa-brands fa-github"></i> VIEW REPO</a>
         </div>
       </div>
       <div class="mission-card reveal">
         <div class="mission-num">03</div>
-        <div class="mission-card-top"><div class="mission-icon rust">&#x1F4BC;</div><div class="mission-status gold-status">ENTERPRISE APP</div></div>
+        <div class="mission-card-top"><div class="mission-icon gold">&#x1F680;</div><div class="mission-status gold-status">500+ SESSIONS</div></div>
         <div class="mission-body">
-          <div class="mission-title">Enterprise Management &amp; Billing System</div>
-          <div class="mission-badges"><span class="m-badge">Java</span><span class="m-badge">JDBC</span><span class="m-badge">Servlets</span><span class="m-badge">JSP</span><span class="m-badge">MySQL</span><span class="m-badge">MVC Architecture</span></div>
+          <div class="mission-title">Zabira Academy AI Learning Platform</div>
+          <div class="mission-badges"><span class="m-badge">Firebase</span><span class="m-badge">REST APIs</span><span class="m-badge">ElevenLabs</span><span class="m-badge">CI/CD</span></div>
           <div class="mission-objs">
-            <div class="mission-obj">Developed a database-driven enterprise application implementing full CRUD operations and MVC architecture.</div>
-            <div class="mission-obj">Engineered secure transaction handling, parameterized SQL queries, and robust data validation in MySQL.</div>
-            <div class="mission-obj">Automated customer invoice calculations, inventory tracking, and dynamic administrative report generation.</div>
+            <div class="mission-obj">Architected and deployed an AI-powered learning platform serving 500+ active sessions with Firebase cloud sync.</div>
+            <div class="mission-obj">Integrated REST APIs and ElevenLabs AI for voice tutoring and quizzes, improving engagement by 35%.</div>
+            <div class="mission-obj">Conducted end-to-end API testing with Swagger &amp; Postman, reducing client-server issues by 25%.</div>
           </div>
           <a href="https://github.com/Qaanit-Khan" target="_blank" class="mission-link"><i class="fa-brands fa-github"></i> VIEW REPO</a>
         </div>
       </div>
       <div class="mission-card reveal">
         <div class="mission-num">04</div>
-        <div class="mission-card-top"><div class="mission-icon gold">&#x1F4CB;</div><div class="mission-status gold-status">MDM AWARD WINNER</div></div>
+        <div class="mission-card-top"><div class="mission-icon rust">&#x1F4CB;</div><div class="mission-status gold-status">MDM AWARD WINNER</div></div>
         <div class="mission-body">
-          <div class="mission-title">AutoSeatX — Automated Exam Seating Platform</div>
-          <div class="mission-badges"><span class="m-badge">React</span><span class="m-badge">Node.js</span><span class="m-badge">Express.js</span><span class="m-badge">MySQL</span><span class="m-badge">MDM Best Award</span></div>
+          <div class="mission-title">AutoSeatX — Exam Seat Allocation</div>
+          <div class="mission-badges"><span class="m-badge">Full-Stack</span><span class="m-badge">MySQL</span><span class="m-badge">PRPCEM Award</span></div>
           <div class="mission-objs">
-            <div class="mission-obj">Presented at PRPCEM's Minor Project Exhibition, winning the MDM Best Award 2026 (3rd Place).</div>
-            <div class="mission-obj">Full-stack platform automating exam seating, room mapping, and timetable schedule allocation with PDF reports.</div>
-            <div class="mission-obj">Streamlined admin batch uploads, student seat lookup, and post-exam feedback analytics.</div>
+            <div class="mission-obj">Presented at PRPCEM's Minor Project Exhibition (April 2026), winning the MDM Best Award 2026 (3rd Place).</div>
+            <div class="mission-obj">Automated examination seat arrangements, room capacity mapping, and dynamic timetable generation.</div>
+            <div class="mission-obj">Streamlined admin batch uploads, student seat lookup, and automated PDF schedule exports.</div>
           </div>
           <a href="https://github.com/Qaanit-Khan" target="_blank" class="mission-link"><i class="fa-brands fa-github"></i> VIEW REPO</a>
         </div>
@@ -267,46 +317,42 @@
       <div class="intern-card featured-exp reveal">
         <div class="intern-card-top">
           <div style="display:flex;align-items:center;gap:14px;">
+            <div class="intern-ico">&#x1F399;&#xFE0F;</div>
+            <div class="intern-meta">
+              <div class="intern-title">AI Voice Agent Intern</div>
+              <div class="intern-company">Arbsoftech</div>
+              <div class="intern-date"><i class="fa-regular fa-calendar"></i> Jun 2026 – Nov 2026</div>
+            </div>
+          </div>
+          <div class="intern-badge gold-badge">FINAL YEAR MAJOR PROJECT &amp; INDUSTRY INTERNSHIP</div>
+        </div>
+        <div class="intern-tech"><i class="fa-solid fa-code"></i> LLM Conversational Systems, Voice Agents, NLP, Prompt Engineering, Agile</div>
+        <div class="intern-bullets">
+          <div class="intern-bullet">Collaborated in an Agile team building AI voice agent workflows with LLMs &amp; NLP, handling 100+ daily call scenarios.</div>
+          <div class="intern-bullet">Contributed to conversation flows &amp; prompt logic for recipient verification, boosting routing accuracy by 20%.</div>
+          <div class="intern-bullet">Assisted in prompt engineering and iterative testing of conversation branching, cutting response latency by 15%.</div>
+          <div class="intern-bullet">Evaluated AI calling models, documenting 50+ real-world edge cases to ensure reliable voice conversation delivery.</div>
+        </div>
+      </div>
+      <div class="intern-card featured-exp reveal">
+        <div class="intern-card-top">
+          <div style="display:flex;align-items:center;gap:14px;">
             <div class="intern-ico">&#x1F680;</div>
             <div class="intern-meta">
               <div class="intern-title">Freelance AI App Developer</div>
               <div class="intern-company">Zabira Academy</div>
-              <div class="intern-date"><i class="fa-regular fa-calendar"></i> Aug 2025 – Present</div>
+              <div class="intern-date"><i class="fa-regular fa-calendar"></i> Nov 2026 – Present</div>
             </div>
           </div>
-          <div class="intern-badge gold-badge">LIVE FREELANCE PLATFORM</div>
+          <div class="intern-badge gold-badge">LIVE FREELANCE PRODUCTION (500+ SESSIONS)</div>
         </div>
-        <div class="intern-tech"><i class="fa-solid fa-code"></i> AI-Assisted App Development, Firebase, REST APIs, ElevenLabs, Claude, Antigravity</div>
+        <div class="intern-tech"><i class="fa-solid fa-code"></i> AI-Assisted App Development, Firebase, REST APIs, ElevenLabs, Antigravity, Claude, CI/CD</div>
         <div class="intern-bullets">
-          <div class="intern-bullet">Built and deployed an AI-powered learning platform using AI-assisted rapid development and Firebase cloud sync.</div>
-          <div class="intern-bullet">Integrated REST APIs and ElevenLabs AI to deliver interactive voice tutoring, dynamic quizzes, and chatbot learning.</div>
+          <div class="intern-bullet">Architected and deployed an AI-powered learning platform serving 500+ active sessions with Firebase cloud sync.</div>
+          <div class="intern-bullet">Integrated REST APIs and ElevenLabs AI for voice tutoring and quizzes, improving learning engagement by 35%.</div>
           <div class="intern-bullet">Conducted end-to-end API testing using Swagger &amp; Postman, reducing client-server communication issues by 25%.</div>
-          <div class="intern-bullet">Accelerated delivery using AI developer platforms (Antigravity, Claude) for UI generation and rapid debugging.</div>
+          <div class="intern-bullet">Accelerated prototyping cycles by 40% utilizing AI developer platforms (Antigravity, Claude) and CI/CD pipelines.</div>
         </div>
-      </div>
-      <div class="intern-card reveal">
-        <div class="intern-ico">&#x2615;</div>
-        <div class="intern-title">Java Full Stack Developer Virtual Intern</div>
-        <div class="intern-company">AICTE – EduSkills</div>
-        <div class="intern-date"><i class="fa-regular fa-calendar"></i> Dec 2024 – Feb 2025</div>
-        <div class="intern-tech"><i class="fa-solid fa-code"></i> Core Java, JDBC, Servlets, JSP, MySQL, OOP, MVC</div>
-        <div class="intern-bullets">
-          <div class="intern-bullet">Applied OOP, DBMS, and MVC principles to build enterprise web applications using Core Java, JDBC, and Servlets.</div>
-          <div class="intern-bullet">Designed normalized MySQL database schemas and implemented secure CRUD operations with input validation.</div>
-        </div>
-        <div style="margin-top:14px;"><div class="intern-badge">AICTE APPROVED</div></div>
-      </div>
-      <div class="intern-card reveal">
-        <div class="intern-ico">&#x1F4F1;</div>
-        <div class="intern-title">Google Android Developer Virtual Intern</div>
-        <div class="intern-company">Google Developers</div>
-        <div class="intern-date"><i class="fa-regular fa-calendar"></i> Virtual Internship</div>
-        <div class="intern-tech"><i class="fa-solid fa-code"></i> Android Studio, Java, Kotlin, Mobile Architecture</div>
-        <div class="intern-bullets">
-          <div class="intern-bullet">Mastered Android application fundamentals, UI layouts, activity lifecycles, and modern development in Android Studio.</div>
-          <div class="intern-bullet">Implemented responsive mobile interfaces and background services following Google developer guidelines.</div>
-        </div>
-        <div style="margin-top:14px;"><div class="intern-badge">GOOGLE DEVELOPERS</div></div>
       </div>
     </div>
   </div>
@@ -324,31 +370,23 @@
         <div>
           <div class="award-badge-pill gold">&#x2756; 1ST PLACE WINNER</div>
           <div class="award-title">Final Year Project Competition Winner</div>
-          <div class="award-desc">Awarded 1st prize for Autonomous AI Calling Agent — an LLM-based autonomous phone voice system (2026).</div>
+          <div class="award-desc">Awarded 1st prize for Autonomous AI Calling Agent (2026).</div>
         </div>
       </div>
       <div class="award-card reveal">
         <div class="award-ico">&#x1F949;</div>
         <div>
-          <div class="award-badge-pill gold">&#x2756; 3RD PLACE WINNER</div>
+          <div class="award-badge-pill gold">&#x2756; 3RD PLACE AWARD</div>
           <div class="award-title">MDM Best Award 2026</div>
           <div class="award-desc">Presented AutoSeatX at PRPCEM's Minor Project Exhibition (April 2026).</div>
         </div>
       </div>
-      <div class="award-card reveal">
+      <div class="award-card reveal" style="grid-column:1 / -1;">
         <div class="award-ico">&#x26A1;</div>
         <div>
           <div class="award-badge-pill">&#x2756; TOP 30 &amp; FINAL 5</div>
           <div class="award-title">Zentrix Hackathon 2025 Finalist</div>
           <div class="award-desc">Advanced from 1,000+ competing engineering teams to Top 30 &amp; Final 5 at MGM University.</div>
-        </div>
-      </div>
-      <div class="award-card reveal">
-        <div class="award-ico">&#x1F3AF;</div>
-        <div>
-          <div class="award-badge-pill">&#x2756; TOP 10 FINISH</div>
-          <div class="award-title">HackGenx 2026 Finalist</div>
-          <div class="award-desc">Achieved Top 10 finish among all competing engineering teams at SIPNA COET, Amravati.</div>
         </div>
       </div>
     </div>
@@ -359,19 +397,19 @@
 
     <div class="certs-grid">
       <div class="cert-card reveal">
-        <div class="cert-ico">&#x1F40D;</div>
+        <div class="cert-ico">&#x2615;</div>
         <div>
-          <div class="cert-name">Python for Data Science, AI &amp; Development</div>
-          <div class="cert-issuer">IBM — Coursera</div>
-          <a href="https://www.coursera.org" target="_blank" class="cert-verify"><i class="fa-solid fa-arrow-up-right-from-square"></i> VERIFIED</a>
+          <div class="cert-name">Java Programming for Beginners</div>
+          <div class="cert-issuer">IBM (Coursera)</div>
+          <a href="https://www.coursera.org" target="_blank" class="cert-verify"><i class="fa-solid fa-arrow-up-right-from-square"></i> VERIFY</a>
         </div>
       </div>
       <div class="cert-card reveal">
-        <div class="cert-ico">&#x2615;</div>
+        <div class="cert-ico">&#x1F40D;</div>
         <div>
-          <div class="cert-name">Java Full Stack Developer Virtual Internship</div>
-          <div class="cert-issuer">AICTE Approved — EduSkills</div>
-          <span class="cert-verify"><i class="fa-solid fa-certificate"></i> VERIFIED</span>
+          <div class="cert-name">Python for Data Science, AI &amp; Development</div>
+          <div class="cert-issuer">IBM (Coursera)</div>
+          <a href="https://www.coursera.org" target="_blank" class="cert-verify"><i class="fa-solid fa-arrow-up-right-from-square"></i> VERIFY</a>
         </div>
       </div>
       <div class="cert-card reveal">
@@ -379,6 +417,14 @@
         <div>
           <div class="cert-name">Google Android Developer Virtual Internship</div>
           <div class="cert-issuer">Google Developers</div>
+          <span class="cert-verify"><i class="fa-solid fa-certificate"></i> VERIFIED</span>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-ico">&#x1F6E1;&#xFE0F;</div>
+        <div>
+          <div class="cert-name">Java Full Stack Developer Virtual Internship</div>
+          <div class="cert-issuer">AICTE Approved</div>
           <span class="cert-verify"><i class="fa-solid fa-certificate"></i> VERIFIED</span>
         </div>
       </div>
@@ -393,8 +439,8 @@
       <div class="section-ornament"><div class="s-orn-line"></div><div class="s-orn-diamond"></div><div class="s-orn-line rev"></div></div>
     </div>
     <div class="edu-timeline">
-      <div class="edu-item reveal"><div class="edu-marker"></div><div class="edu-card"><div class="edu-date">2023 - 2027 (Expected: May 2027)</div><h3>P. R. Pote Patil College of Engineering &amp; Management</h3><h4>B.Tech in Artificial Intelligence &amp; Data Science</h4><p>Amravati, Maharashtra</p><div class="edu-grade">&#x2B50; CGPA: 7.20 / 10</div></div></div>
-      <div class="edu-item reveal"><div class="edu-marker"></div><div class="edu-card"><div class="edu-date">Completed: 2023</div><h3>Dr. Zakir Husain Junior College</h3><h4>Higher Secondary School Certificate (HSC)</h4><p>Parbhani, Maharashtra</p><div class="edu-grade">&#x2B50; Percentage: 69.17%</div></div></div>
+      <div class="edu-item reveal"><div class="edu-marker"></div><div class="edu-card"><div class="edu-date">Aug 2023 – May 2027</div><h3>P. R. Pote Patil College of Engineering &amp; Management</h3><h4>B.Tech in Artificial Intelligence &amp; Data Science</h4><p>Amravati, Maharashtra</p><div class="edu-grade">&#x2B50; CGPA: 7.20 / 10</div></div></div>
+      <div class="edu-item reveal"><div class="edu-marker"></div><div class="edu-card"><div class="edu-date">Jun 2021 – May 2022</div><h3>Dr. Zakir Husain Junior College</h3><h4>Higher Secondary School Certificate (HSC)</h4><p>Parbhani, Maharashtra</p><div class="edu-grade">&#x2B50; Percentage: 69.17%</div></div></div>
     </div>
   </div>
 </section>
@@ -409,7 +455,7 @@
       <div class="contact-panel reveal-l">
         <p>Always open to new projects, voice agent engineering, full-stack collaborations, or full-time opportunities. Send a telegraph -- I respond fast, partner.</p>
         <div class="contact-entry"><div class="contact-entry-ico">&#x1F4E7;</div><div><span class="contact-entry-key">Email</span><div class="contact-entry-val"><a href="mailto:qaanitumar771@gmail.com">qaanitumar771@gmail.com</a></div></div></div>
-        <div class="contact-entry"><div class="contact-entry-ico">&#x1F4DE;</div><div><span class="contact-entry-key">Phone</span><div class="contact-entry-val"><a href="tel:+919579746616">+91 9579746616</a></div></div></div>
+        <div class="contact-entry"><div class="contact-entry-ico">&#x1F4DE;</div><div><span class="contact-entry-key">Phone</span><div class="contact-entry-val"><a href="tel:+919579746616">+91-9579746616</a></div></div></div>
         <div class="contact-entry"><div class="contact-entry-ico">&#x1F4CD;</div><div><span class="contact-entry-key">Location</span><div class="contact-entry-val">Amravati, Maharashtra, India</div></div></div>
         <div class="socials-row">
           <a href="https://linkedin.com/in/qaanitkhan" target="_blank" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
